@@ -4,6 +4,7 @@
 #include "QPFields.hpp"
 #include "InitialConditions.hpp"
 #include "ConstitutiveModel.hpp"
+#include "failsafe/DealiiState.hpp"
 
 template<unsigned int Nsd, unsigned int BfOrder>
 class BinaryAlloy{
@@ -19,6 +20,9 @@ class BinaryAlloy{
             const double dt_max, const double dt_min, const double dt_reduction_factor, const double dt_increase_factor, const unsigned int residual_divergence_factor //adaptive time stepping factors
         );
         void run();
+
+        //failsafe: checkpoint/restart is enabled only if a Checkpointer is attached
+        void attach_failsafe(failsafe::Checkpointer& ckpt){ ckpt_ = &ckpt; }
     
     private:
         const double x_ll_, x_ul_;
@@ -65,6 +69,15 @@ class BinaryAlloy{
         ) const;
         void solve();
 
+        //failsafe checkpoint / restart (Checkpointing.tpp)
+        void save_checkpoint(const unsigned int timestep, const double t);
+        bool restore_checkpoint();
+        failsafe::Record current_params() const;
+        failsafe::Checkpointer* ckpt_ = nullptr;
+        failsafe::PvdLog pvd_; //always-valid final_solution.pvd
+        double t_start_ = 0.0; //simulation time at the start of solve()
+        unsigned int first_step_ = 1; //first timestep solve() will compute
+
         //new functions for adaptive mesh refinement
         void flag_cells_for_refinement();
         void refine_mesh();
@@ -99,4 +112,5 @@ class BinaryAlloy{
 #include "Solver.tpp"
 #include "MeshRefinement.tpp"
 #include "InterfaceProperties.tpp"
+#include "Checkpointing.tpp"
 

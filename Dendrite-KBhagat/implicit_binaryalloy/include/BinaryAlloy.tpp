@@ -19,6 +19,7 @@ BinaryAlloy<Nsd,BfOrder>::BinaryAlloy(
     output_writer_(output_writer),
     max_level_(max_level), min_level_(min_level), delta_phi_(delta_phi), delta_coarsen_(delta_coarsen),
     dt_max_(dt_max), dt_min_(dt_min), dt_reduction_factor_(dt_reduction_factor), dt_increase_factor_(dt_increase_factor), residual_divergence_factor_(residual_divergence_factor),
+    pvd_(output_writer.get_output_dir() + "/final_solution.pvd"),
     triangulation(Triangulation<Nsd>::limit_level_difference_at_vertices),
     fe(FE_Q<Nsd>(BfOrder), N_FIELDS_), //2 for 2 fields per node
     dof_handler(triangulation)

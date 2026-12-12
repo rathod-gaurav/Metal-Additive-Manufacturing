@@ -33,6 +33,12 @@ template<unsigned int Nsd, unsigned int BfOrder>
 void BinaryAlloy<Nsd,BfOrder>::run(){
     make_grid();
     setup_system_dofs();
+
+    //failsafe: resume from the newest valid checkpoint if there is one
+    if(ckpt_ && restore_checkpoint()){
+        return solve();
+    }
+
     apply_initial_conditions();
     for (unsigned int cycle = 0; cycle < max_level_ - min_level_; ++cycle){
         flag_cells_for_refinement();

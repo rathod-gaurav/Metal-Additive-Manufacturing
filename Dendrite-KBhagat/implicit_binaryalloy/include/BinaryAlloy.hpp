@@ -67,7 +67,7 @@ class BinaryAlloy{
         void element_residual(
             double t, const FEValues<Nsd>& fe_values, const QPFields<Nsd,Number>& fields, std::vector<Number>& Rlocal
         ) const;
-        void solve();
+        int solve();
 
         //failsafe checkpoint / restart (Checkpointing.tpp)
         void save_checkpoint(const unsigned int timestep, const double t);
@@ -112,5 +112,5 @@ class BinaryAlloy{
 #include "Solver.tpp"
 #include "MeshRefinement.tpp"
 #include "InterfaceProperties.tpp"
-#include "Checkpointing.tpp"
+#include "CheckPointing.tpp"
 

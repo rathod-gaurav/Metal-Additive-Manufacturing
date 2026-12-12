@@ -4,7 +4,7 @@
 // #include "VerifyJacobian.tpp"
 
 template <unsigned int Nsd, unsigned int BfOrder>
-void BinaryAlloy<Nsd,BfOrder>::solve(){
+int BinaryAlloy<Nsd,BfOrder>::solve(){
 
     std::cout << "Initiating solver..." << std::endl;
 
@@ -105,8 +105,6 @@ void BinaryAlloy<Nsd,BfOrder>::solve(){
             return ckpt_->exit_code();
         }
     }
-
-    output_writer_.finish_pvd(pvd_output); //finishes pvd file with footer
 
     std::cout << "Congratulations! Solve Completed." << std::endl;
     return failsafe::EXIT_DONE;

@@ -69,7 +69,7 @@ int main(){
 
         //Initial conditions - randomly distributed nucleation seeds in the domain
         const double supersaturation = -1.0;
-        const unsigned int Nseeds = 5; //number of nucleation seeds
+        const unsigned int Nseeds = 1; //number of nucleation seeds
         std::vector<NucleationSeed<Nsd>> seeds(Nseeds);
         //for multiple equiaxed case
         seeds = generate_random_seeds<Nsd>(Nseeds, x_ll, x_ul);
@@ -90,7 +90,7 @@ int main(){
         const double delta_coarsen = 1e-4; //threshold for coarsening (|phi| > 1 - delta_coarsen)
 
         //Adaptive time stepping parameters
-        const double dt_max = 5*dt; //maximum timestep size
+        const double dt_max = 10*dt; //maximum timestep size
         const double dt_min = 1e-6; //minimum timestep size
         const double dt_reduction_factor = 0.5; //factor to reduce dt when NR fails to converge
         const double dt_increase_factor = 2.0; //factor to increase dt when NR converges quickly

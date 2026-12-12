@@ -61,5 +61,5 @@ int BinaryAlloy<Nsd,BfOrder>::run(){
     // return;
 
     verify_jacobian(5); //check 5 elements for AD vs FD Jacobian
-    solve();
+    return solve();
 }

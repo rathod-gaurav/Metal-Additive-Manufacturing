@@ -30,7 +30,7 @@ BinaryAlloy<Nsd,BfOrder>::BinaryAlloy(
 }
 
 template<unsigned int Nsd, unsigned int BfOrder>
-void BinaryAlloy<Nsd,BfOrder>::run(){
+int BinaryAlloy<Nsd,BfOrder>::run(){
     make_grid();
     setup_system_dofs();
 

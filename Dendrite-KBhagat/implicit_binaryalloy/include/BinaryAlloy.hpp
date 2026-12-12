@@ -19,7 +19,7 @@ class BinaryAlloy{
             const unsigned int max_level, const unsigned int min_level, const double delta_phi, const double delta_coarsen, //adaptive mesh refinement
             const double dt_max, const double dt_min, const double dt_reduction_factor, const double dt_increase_factor, const unsigned int residual_divergence_factor //adaptive time stepping factors
         );
-        void run();
+        int run();
 
         //failsafe: checkpoint/restart is enabled only if a Checkpointer is attached
         void attach_failsafe(failsafe::Checkpointer& ckpt){ ckpt_ = &ckpt; }

@@ -8,13 +8,13 @@ void BinaryAlloy<Nsd,BfOrder>::solve(){
 
     std::cout << "Initiating solver..." << std::endl;
 
-    double t = 0.0;
+    double t = t_start_;//0 on a fresh start, restored time on a restart
 
-    std::ofstream pvd_output(output_writer_.get_output_dir() + "/final_solution.pvd");
-    output_writer_.initiate_pvd(pvd_output); //initiated pvd file with headers
-    output_writer_.write_vtu_and_pvd(dof_handler, sol_n, {"uc", "phi"}, 0, pvd_output);
+    if(first_step_ == 1){ //fresh start: write the initial condition
+        pvd_.add(0, output_writer_.write_vtu(dof_handler, sol_n, {"uc", "phi"}, 0));
+    }
 
-    for(unsigned int timestep = 1 ; timestep <= NT_ ; timestep++){
+    for(unsigned int timestep = first_step_ ; timestep <= NT_ ; timestep++){
         t += dt_;
         sol_k = sol_n; //initial guess for the new time level
 
@@ -95,11 +95,19 @@ void BinaryAlloy<Nsd,BfOrder>::solve(){
         if(timestep % 10 == 0){ refine_mesh(); } //refine mesh every 20 timesteps
 
         if(timestep % 10 == 0){
-            output_writer_.write_vtu_and_pvd(dof_handler, sol_n, {"uc", "phi"}, timestep, pvd_output);
+            pvd_.add(timestep, output_writer_.write_vtu(dof_handler, sol_n, {"uc", "phi"}, timestep));
+        }
+
+        //---- failsafe: checkpoint the accepted state, stop cleanly if asked to ----
+        if(ckpt_ && ckpt_->should_save(timestep)){ save_checkpoint(timestep, t); }
+        if(ckpt_ && ckpt_->stop_requested()){
+            std::cout << "Stopping at timestep " << timestep << " (" << ckpt_->stop_reason() << ")" << std::endl;
+            return ckpt_->exit_code();
         }
     }
 
     output_writer_.finish_pvd(pvd_output); //finishes pvd file with footer
 
     std::cout << "Congratulations! Solve Completed." << std::endl;
+    return failsafe::EXIT_DONE;
 }
